@@ -15,18 +15,22 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 SECTIONS = ["Игра", "Речь и общение", "Социальное взаимодействие",
             "Стереотипные формы поведения", "Другие аномальные формы поведения"]
+# (шаблон, учитывать регистр). Аббревиатуры ищутся с учётом регистра, чтобы не ловить «рас»/«sa».
 PATTERNS = {
-    "балл / сравнительный балл / CSS": r"балл|сравнительн\w* (?:показател|балл)|\bCSS\b|калибр",
-    "сумма / алгоритм / домен": r"\bсумм\w*|алгоритм|\bдомен\w*|\bSA\b|\bRRB\b",
-    "классификация": r"классификац",
-    "аутизм (слово)": r"\bаутизм\w*",
-    "аутистический / аутичный": r"аутистич\w*|аутичн\w*",
-    "спектр (аутизма)": r"спектр",
-    "РАС / ASD": r"\bРАС\b|\bASD\b",
-    "уровень беспокойства (Toddler)": r"беспокойств",
-    "диагноз": r"диагноз",
-    "не-спектр / норма (классиф.)": r"вне спектра|не\s?спектр",
+    "балл / сравнительный балл / CSS": (r"балл|сравнительн\w* (?:показател|балл)|\bCSS\b|калибр", False),
+    "сумма / алгоритм / домен": (r"\bсумм\w*|алгоритм|\bдомен\w*", False),
+    "SA / RRB (домены, аббревиатуры)": (r"\bSA\b|\bRRB\b", True),
+    "классификация": (r"классификац", False),
+    "диагноз": (r"диагноз", False),
+    "не-спектр / вне спектра (классиф.)": (r"вне спектра|не\s?спектр", False),
+    "аутизм / аутистический / аутичный": (r"\bаутизм\w*|аутистич\w*|аутичн\w*", False),
+    "спектр аутизма / аутистический спектр": (r"спектр\w*\s+аутизм|аутистическ\w+\s+спектр", False),
+    "РАС / ASD": (r"\bРАС\b|\bASD\b", True),
+    "беспокойство (Toddler: уровень беспокойства)": (r"беспокойств", False),
 }
+# Объединение: любое упоминание аутизма/РАС.
+UNION = {"ЛЮБОЕ упоминание аутизма / РАС": ["аутизм / аутистический / аутичный",
+                                            "спектр аутизма / аутистический спектр", "РАС / ASD"]}
 
 
 def load_sets():
@@ -49,13 +53,23 @@ def mask(n):
 def main():
     sets = load_sets()
     rows = [{"термин": "N отчётов", **{s: str(len(t)) for s, t in sets.items()}}]
-    raw = {}
-    for name, pat in PATTERNS.items():
+    raw, hits = {}, {}
+    for name, (pat, case) in PATTERNS.items():
         r = {"термин": name}
-        for s, t in sets.items():
-            n = int(t.str.contains(pat, flags=re.I, regex=True).sum())
-            raw[(name, s)] = n
-            r[s] = mask(n)
+        for s, txt in sets.items():
+            h = txt.str.contains(pat, flags=0 if case else re.I, regex=True)
+            hits[(name, s)] = h
+            raw[(name, s)] = int(h.sum())
+            r[s] = mask(raw[(name, s)])
+        rows.append(r)
+    for uname, parts in UNION.items():
+        r = {"термин": uname}
+        for s in sets:
+            h = hits[(parts[0], s)]
+            for p in parts[1:]:
+                h = h | hits[(p, s)]
+            raw[(uname, s)] = int(h.sum())
+            r[s] = mask(raw[(uname, s)])
         rows.append(r)
     T = pd.DataFrame(rows)
     out = ROOT / "results" / "leakage_check.csv"
