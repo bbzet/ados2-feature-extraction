@@ -54,7 +54,7 @@ C_LABELS=v33 python -I -X utf8 evaluation/rq3_shap.py            # RQ3
 C_LABELS=v33 python -I -X utf8 evaluation/rq3_extras.py
 C_LABELS=v33 python -I -X utf8 evaluation/fig_shap.py
 python -I -X utf8 evaluation/leakage_check.py                    # leakage keyword check -> results/leakage_check.csv
-H_SET=75 python -I -X utf8 evaluation/robustness_r13.py            # DiD with features 1-12 / annotator B; batch 4 vs batch 5
+H_SET=75 python -I -X utf8 evaluation/robustness_r13.py            # DiD (features 1-12, annotator B); batch 4 vs 5 incl. v3.0 control; expert agreement by batch; leakage on the C input file
 ```
 
 - `H_SET=45`, the default, reproduces the earlier 45-report analysis.

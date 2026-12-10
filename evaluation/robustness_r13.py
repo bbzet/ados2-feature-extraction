@@ -7,7 +7,7 @@
 3. Проверка утечки по тем же текстам, что получил метод C (файл батчей), если путь передан аргументом.
 
     H_SET=75 python -I -X utf8 evaluation/robustness_r13.py [validation99.xlsx]
-Выход: results/h75/robustness_r13.csv
+Выход: results/h75/robustness_r13.csv, results/h75/leakage_check_C_input.csv
 """
 import re
 import sys
@@ -39,11 +39,11 @@ def frame(variant):
     return df
 
 
-def batch_compare(df, n_boot=M.N_BOOT, seed=M.SEED):
-    """Доля полного совпадения C33a с H: партия 4 против партии 5, кластерный бутстрап по отчётам."""
+def batch_compare(df, col="C33a", n_boot=M.N_BOOT, seed=M.SEED):
+    """Доля полного совпадения метода col с H: партия 4 против партии 5, кластерный бутстрап по отчётам."""
     rng = np.random.default_rng(seed)
     g = {b: [x for _, x in df[df["part"].astype(str).str.startswith(b)].groupby("report_id")] for b in ["part4", "part5"]}
-    agree = lambda gs: float((pd.concat(gs).C33a == pd.concat(gs).H).mean())
+    agree = lambda gs: float((pd.concat(gs)[col] == pd.concat(gs).H).mean())
     p4, p5 = agree(g["part4"]), agree(g["part5"])
     bs = []
     for _ in range(n_boot):
@@ -53,7 +53,7 @@ def batch_compare(df, n_boot=M.N_BOOT, seed=M.SEED):
     kw = {}
     for b in ["part4", "part5"]:
         d = df[df["part"].astype(str).str.startswith(b)]
-        vals = [M.point_metrics(x["H"].to_numpy(int), x["C33a"].to_numpy(int), D.SCALE[f])["kappa_w"]
+        vals = [M.point_metrics(x["H"].to_numpy(int), x[col].to_numpy(int), D.SCALE[f])["kappa_w"]
                 for f, x in d.groupby("feature")]
         kw[b] = float(np.nanmedian(vals))
     return {"part4_reports": len(g["part4"]), "part5_reports": len(g["part5"]),
@@ -72,6 +72,18 @@ def main():
             rows.append({"check": "DiD v3.0−v3.3 (run 1)", "reference_heldout": variant, "features": name, **r})
         b = batch_compare(df)
         rows.append({"check": "batch 4 vs batch 5 (C v3.3 run 1)", "reference_heldout": variant, "features": "1–15", **b})
+        b = batch_compare(df, col="C30")  # контроль: v3.0 размечены 1–3.12 в чате, без доступа к файлам
+        rows.append({"check": "batch 4 vs batch 5 (C v3.0, chat, control)", "reference_heldout": variant, "features": "1–15", **b})
+    # согласие экспертов A и B между собой по партиям (все признаки, полное совпадение)
+    A, B = D.human_reference("A"), D.human_reference("B")
+    AB = A.merge(B, on=["report_id", "feature"], suffixes=("_A", "_B"))
+    AB = AB[AB["part_A"].astype(str).str.startswith(("part4", "part5"))]
+    AB = AB[AB["H_A"].notna() & AB["H_B"].notna()]
+    for b_ in ["part4", "part5"]:
+        x = AB[AB["part_A"].astype(str).str.startswith(b_)]
+        rows.append({"check": f"experts A vs B, {b_}", "features": "1–15",
+                     f"{b_}_agree": float((x["H_A"].map(enc) == x["H_B"].map(enc)).mean()),
+                     f"{b_}_reports": x["report_id"].nunique()})
     T = pd.DataFrame(rows)
     T.to_csv(OUT / "robustness_r13.csv", index=False, encoding="utf-8-sig")
     pd.set_option("display.width", 250)
@@ -82,9 +94,18 @@ def main():
         x = pd.read_excel(sys.argv[1], sheet_name="Тексты", dtype=object)
         txt = x[L.SECTIONS].fillna("").astype(str).agg(" \n ".join, axis=1)
         print("\nУтечка по файлу батчей C, отчётов:", len(txt))
+        hits, lk = {}, []
         for name, (pat, case) in L.PATTERNS.items():
-            n = int(txt.str.contains(pat, flags=0 if case else re.I, regex=True).sum())
-            print(f"  {name}: {L.mask(n)}")
+            hits[name] = txt.str.contains(pat, flags=0 if case else re.I, regex=True)
+            lk.append({"термин": name, "validation (файл C)": L.mask(int(hits[name].sum()))})
+        for uname, parts in L.UNION.items():
+            h = hits[parts[0]]
+            for p in parts[1:]:
+                h = h | hits[p]
+            lk.append({"термин": uname, "validation (файл C)": L.mask(int(h.sum()))})
+        LK = pd.DataFrame([{"термин": "N отчётов", "validation (файл C)": str(len(txt))}] + lk)
+        LK.to_csv(OUT / "leakage_check_C_input.csv", index=False, encoding="utf-8-sig")
+        print(LK.to_string(index=False))
 
 
 if __name__ == "__main__":
