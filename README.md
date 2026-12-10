@@ -6,7 +6,8 @@ and an LLM (C, Claude Opus 5.5), and compared against expert annotation (RQ1). T
 used to find behavioral profiles (RQ2) and in a SHAP analysis of the ADOS-2 comparison score (RQ3).
 [TODO: paper citation once available]
 
-Archived version (v1.0): [https://doi.org/10.5281/zenodo.25044588](https://doi.org/10.5281/zenodo.25044588)
+Archive (all versions, resolves to the latest): [https://doi.org/10.5281/zenodo.25044587](https://doi.org/10.5281/zenodo.25044587).
+Version 1.0: [https://doi.org/10.5281/zenodo.25044588](https://doi.org/10.5281/zenodo.25044588).
 
 ## Contents
 
@@ -23,10 +24,11 @@ Contents of `results/`:
   - Held-out reports: 45 (batches 4–5), annotated independently by two experts with a frozen codebook.
 - **Earlier analysis:** `results/v33/` and the files directly in `results/`, which use the 45-report reference.
 - **Guideline 3.0 labels:** `results/v30_h75/`.
+- **Leakage check:** `results/leakage_check.csv` — number of reports whose five report sections (the text given to the methods) contain ADOS-2 score, algorithm, classification or diagnosis terms, for the validation (99), development (403) and protocol (30) sets; counts of 1–9 are shown as `<10`.
 - **What is not in it:**
   - report identifiers;
   - report texts;
-  - per-child labels;
+  - per-child labels and raw LLM outputs;
   - groups smaller than 10 and per-module rows.
 
 ## Data availability
@@ -51,6 +53,7 @@ C_LABELS=v33 python -I -X utf8 evaluation/rq2_clusters.py        # RQ2 (does not
 C_LABELS=v33 python -I -X utf8 evaluation/rq3_shap.py            # RQ3
 C_LABELS=v33 python -I -X utf8 evaluation/rq3_extras.py
 C_LABELS=v33 python -I -X utf8 evaluation/fig_shap.py
+python -I -X utf8 evaluation/leakage_check.py                    # leakage keyword check -> results/leakage_check.csv
 ```
 
 - `H_SET=45`, the default, reproduces the earlier 45-report analysis.
