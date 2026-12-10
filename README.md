@@ -6,6 +6,8 @@ and an LLM (C, Claude Opus 5.5), and compared against expert annotation (RQ1). T
 used to find behavioral profiles (RQ2) and in a SHAP analysis of the ADOS-2 comparison score (RQ3).
 [TODO: paper citation once available]
 
+Archived version (v1.0): [https://doi.org/10.5281/zenodo.25044588](https://doi.org/10.5281/zenodo.25044588)
+
 ## Contents
 
 | Folder | What it holds |
