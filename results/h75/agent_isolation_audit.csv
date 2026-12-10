@@ -1,0 +1,11 @@
+﻿run,agent_start_utc,tool_calls,reads,writes,bash,grep_glob,paths_outside_workdir,reference_or_result_file_access,model,extended_thinking_blocks
+v3.3 run 1,2026-12-08T18:54,13,6,6,0,0,0,0,claude-opus-5-5,7
+v3.3 run 1,2026-12-08T18:54,12,6,5,0,0,0,0,claude-opus-5-5,7
+v3.3 run 1,2026-12-08T18:54,12,6,5,0,0,0,0,claude-opus-5-5,8
+v3.3 run 1,2026-12-08T18:54,15,6,7,1,0,0,0,claude-opus-5-5,8
+v3.3 run 2,2026-12-09T08:32,10,5,4,0,0,0,0,claude-opus-5-5,5
+v3.3 run 2,2026-12-09T08:32,12,6,5,0,0,0,0,claude-opus-5-5,7
+v3.4 post hoc,2026-12-09T09:19,12,6,5,0,0,0,0,claude-opus-5-5,6
+v3.4 post hoc,2026-12-09T09:19,12,6,5,0,0,0,0,claude-opus-5-5,6
+v3.4 post hoc,2026-12-09T09:19,12,6,5,0,0,0,0,claude-opus-5-5,6
+v3.4 post hoc,2026-12-09T09:19,12,6,5,0,0,0,0,claude-opus-5-5,7

@@ -1,0 +1,3 @@
+﻿cluster,n,known_features_median,known_features_min,known_features_mean,module1_n,module2_n,age_months_median_module1,p_known_features_MWU,p_age_within_module1_MWU
+1,155,11.0,9,10.95483870967742,135,20,46.0,0.9365566799595281,0.0008887388630535227
+2,148,11.0,9,10.952702702702704,148,<10,41.5,0.9365566799595281,0.0008887388630535227
