@@ -56,6 +56,7 @@ C_LABELS=v33 python -I -X utf8 evaluation/fig_shap.py
 python -I -X utf8 evaluation/leakage_check.py                    # leakage keyword check -> results/leakage_check.csv
 H_SET=75 C_LABELS=v33 python -I -X utf8 evaluation/ars_revision_checks.py   # C vs each expert (symmetric contrasts), batch 5 only, Holm, class balance, RQ2 checks
 python -I -X utf8 evaluation/audit_agent_logs.py <log_dir> <work_dir> <agent ids>   # which files the labelling sub-agents opened
+H_SET=75 python -I -X utf8 evaluation/ars_round2_checks.py   # held-out module mix, batch-4 two runs, upper bounds for kappa=1, eye-contact PABAK
 H_SET=75 python -I -X utf8 evaluation/robustness_r13.py            # DiD (features 1-12, annotator B); batch 4 vs 5 incl. v3.0 control; expert agreement by batch; leakage on the C input file
 ```
 

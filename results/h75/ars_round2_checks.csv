@@ -1,0 +1,27 @@
+﻿check,feature,value
+S17 module of held-out reports,1,26
+S17 module of held-out reports,2,<10
+S17 module of held-out reports,3,<10
+S17 module of held-out reports,Toddler,14
+S17 module of held-out reports,total,45
+"S7 batch 4 kw vs A, run1 / run2",eye_contact,0.00 / 0.00 (known pairs 15/15; reports 15)
+"S7 batch 4 kw vs A, run1 / run2",response_to_name,0.93 / 1.00 (known pairs 13/13; reports 15)
+"S7 batch 4 kw vs A, run1 / run2",pointing,0.75 / 0.75 (known pairs 15/15; reports 15)
+"S7 batch 4 kw vs A, run1 / run2",showing,1.00 / 1.00 (known pairs 11/11; reports 15)
+"S7 batch 4 kw vs A, run1 / run2",ja_initiation,0.61 / 0.75 (known pairs 15/15; reports 15)
+"S7 batch 4 kw vs A, run1 / run2",ja_response,1.00 / 1.00 (known pairs 13/13; reports 15)
+"S7 batch 4 kw vs A, run1 / run2",pretend_play,0.94 / 0.82 (known pairs 15/15; reports 15)
+"S7 batch 4 kw vs A, run1 / run2",movements_mannerisms,0.89 / 0.95 (known pairs 15/15; reports 15)
+"S7 batch 4 kw vs A, run1 / run2",interests,0.75 / 0.80 (known pairs 15/15; reports 15)
+"S7 batch 4 kw vs A, run1 / run2",sensory,0.92 / 1.00 (known pairs 15/15; reports 15)
+"S7 batch 4 kw vs A, run1 / run2",anxiety,0.89 / 1.00 (known pairs 15/15; reports 15)
+"S7 batch 4 kw vs A, run1 / run2",intonation,1.00 / 1.00 (known pairs 13/13; reports 15)
+"S7 batch 4 kw vs A, run1 / run2",gestures,1.00 / 0.92 (known pairs 14/14; reports 15)
+"S7 batch 4 kw vs A, run1 / run2",shared_enjoyment,0.80 / 0.80 (known pairs 15/15; reports 15)
+"S9 kw=1.00 C vs A: 0 of n, one-sided 95% upper bound on disagreement",showing,0/41; 0.070
+"S9 kw=1.00 C vs A: 0 of n, one-sided 95% upper bound on disagreement",ja_response,0/42; 0.069
+"S9 kw=1.00 C vs A: 0 of n, one-sided 95% upper bound on disagreement",intonation,0/36; 0.080
+"S9 kw=1.00 C vs B: 0 of n, one-sided 95% upper bound on disagreement",intonation,0/36; 0.080
+S23 eye contact PABAK,C–A,"0.82 (p_o 0.91, n 45)"
+S23 eye contact PABAK,C–B,"0.69 (p_o 0.84, n 45)"
+S23 eye contact PABAK,A–B,"0.60 (p_o 0.80, n 45)"
