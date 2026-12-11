@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Extracting and Profiling Behavioral Features from Russian-Language ADOS-2 Reports: code and aggregate results"
+authors:
+  - family-names: Zamirbekov
+    given-names: Baiastan
+    affiliation: Ala-Too International University
+    orcid: "https://orcid.org/0009-0009-0920-0395"
+  - family-names: Arap Kyzy
+    given-names: Tattybubu
+    affiliation: Ala-Too International University
+license: MIT
+doi: 10.5281/zenodo.25044587
+repository-code: "https://github.com/bbzet/ados2-feature-extraction"

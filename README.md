@@ -4,7 +4,7 @@ This repository holds the code and materials for a study that extracts ADOS-2-al
 free-text Russian ADOS-2 assessment reports. The features are extracted by two methods, a rule-based method (R)
 and an LLM (C, Claude Opus 5.5), and compared against expert annotation (RQ1). The extracted features are then
 used to find behavioral profiles (RQ2) and in a SHAP analysis of the ADOS-2 comparison score (RQ3).
-[TODO: paper citation once available]
+Authors: Baiastan Zamirbekov, Tattybubu Arap Kyzy (Ala-Too International University, Bishkek). Paper citation will be added once available.
 
 Archive (all versions, resolves to the latest): [https://doi.org/10.5281/zenodo.25044587](https://doi.org/10.5281/zenodo.25044587).
 Version 1.0: [https://doi.org/10.5281/zenodo.25044588](https://doi.org/10.5281/zenodo.25044588).
