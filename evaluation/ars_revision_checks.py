@@ -24,7 +24,7 @@ import data as D  # noqa: E402
 import metrics as M  # noqa: E402
 from run_eval import enc  # noqa: E402
 
-assert D.H_SET == "75" and D.C_LABELS == "v33"
+assert D.H_SET == "75" and D.C_LABELS in ("v33", "api")
 OUT = D.OUT_DIR
 FEATS = [f for f, _, _ in D.FEATURES if f != "friendships"]
 
@@ -155,6 +155,7 @@ def rq2():
 
 if __name__ == "__main__":
     pd.set_option("display.width", 250); pd.set_option("display.max_columns", 60)
+    OUT.mkdir(parents=True, exist_ok=True)
     T = rq1()
     print(T[["feature", "kw_C_A", "kw_C_B", "kw_A_B", "C_A_minus_B_A", "C_A_minus_B_A_lo", "C_A_minus_B_A_hi",
              "C_B_minus_A_B", "C_B_minus_A_B_lo", "C_B_minus_A_B_hi", "meanC_minus_AB", "meanC_minus_AB_lo",
@@ -162,4 +163,5 @@ if __name__ == "__main__":
     print(T[["feature", "batch5_n_reports", "batch5_kw_C_A", "batch5_kw_C_A_lo", "batch5_kw_C_A_hi", "batch5_kw_R_A",
              "C_A_known_pairs", "C_A_disagreements", "C_minus_R_p_boot", "C_minus_R_p_holm"]].round(3).to_string(index=False))
     print(T[["feature", "balance_A", "balance_B"]].to_string(index=False))
-    print(rq2().round(3).to_string(index=False))
+    if D.C_LABELS == "v33" or "--rq2" in sys.argv:
+        print(rq2().round(3).to_string(index=False))

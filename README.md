@@ -19,7 +19,11 @@ Version 1.0: [https://doi.org/10.5281/zenodo.25044588](https://doi.org/10.5281/z
 
 Contents of `results/`:
 
-- **Primary analysis:** `results/v33_h75/` (labels from guideline 3.3) and `results/h75/` (guideline-version comparisons, DiD, post hoc analysis).
+- **Primary analysis (paper version):** `results/api_h75/` (RQ1; C labels from guideline 3.3 produced through the vendor API, one report per request, settings logged) and `results/api/` (RQ2, RQ3 and the sensitivity analysis without features 9–12).
+  - Second expert on the protocol set: the analysis plan with margins, `results/api_h75/expertB_protocol_plan.md`, was written and its SHA-256 recorded (`expertB_protocol_plan.sha256`, 16 Dec 2026) before expert B's labels were analysed; both files are first published in this version, so the order rests on the authors' records; results in `protocol_expertB*.csv`.
+  - Guideline ablation (C0): plan committed before the run (see the commit history); results in `pooled_extra_C0.csv` and `rq1_api_summary_ru.md`.
+  - Additional check on the remaining 24 validation reports, labelled by both experts after all analyses were fixed: `val24_check.csv`.
+- **Earlier analyses (agent-session labels):** `results/v33_h75/` (labels from guideline 3.3) and `results/h75/` (guideline-version comparisons, DiD, post hoc analysis).
   - Expert reference: 75 reports.
   - Held-out reports: 45 (batches 4–5), annotated independently by two experts with a frozen codebook.
 - **Earlier analysis:** `results/v33/` and the files directly in `results/`, which use the 45-report reference.
@@ -58,6 +62,28 @@ H_SET=75 C_LABELS=v33 python -I -X utf8 evaluation/ars_revision_checks.py   # C 
 python -I -X utf8 evaluation/audit_agent_logs.py <log_dir> <work_dir> <agent ids>   # which files the labelling sub-agents opened
 H_SET=75 python -I -X utf8 evaluation/ars_round2_checks.py   # held-out module mix, batch-4 two runs, upper bounds for kappa=1, eye-contact PABAK
 H_SET=75 python -I -X utf8 evaluation/robustness_r13.py            # DiD (features 1-12, annotator B); batch 4 vs 5 incl. v3.0 control; expert agreement by batch; leakage on the C input file
+
+# Paper version (API labels)
+python -I -X utf8 evaluation/run_api_labels.py --set all --val <validation99.xlsx>   # C labels through the API (needs an API key)
+H_SET=75 C_LABELS=api python -I -X utf8 evaluation/run_eval.py
+H_SET=75 C_LABELS=api python -I -X utf8 evaluation/ars_revision_checks.py
+H_SET=75 C_LABELS=api python -I -X utf8 evaluation/rq1_api_summary.py
+H_SET=75 C_LABELS=api python -I -X utf8 evaluation/sym_contrast_extra.py
+H_SET=75 C_LABELS=api python -I -X utf8 evaluation/pooled_extra.py run1,run2 C
+H_SET=75 C_LABELS=api python -I -X utf8 evaluation/pooled_extra.py noG_run1,noG_run2 C0
+H_SET=75 C_LABELS=api python -I -X utf8 evaluation/r7_pooled_checks.py
+H_SET=75 C_LABELS=api python -I -X utf8 evaluation/did_api.py
+H_SET=75 C_LABELS=api python -I -X utf8 evaluation/ablation_noguide.py
+H_SET=75 C_LABELS=api python -I -X utf8 evaluation/protocol_experts.py
+H_SET=75 C_LABELS=api python -I -X utf8 evaluation/protocol_expertB.py
+H_SET=75 C_LABELS=api python -I -X utf8 evaluation/protocol_expertB_unflagged.py
+H_SET=75 C_LABELS=api python -I -X utf8 evaluation/val24_check.py
+python -I -X utf8 evaluation/nlp_distill.py tfidf                       # distilled models D (also: rubert --epochs 8)
+python -I -X utf8 evaluation/run_local_llm.py --model qwen3.5:9b --set held
+C_LABELS=api python -I -X utf8 evaluation/rq2_clusters.py
+C_LABELS=api python -I -X utf8 evaluation/rq3_shap.py
+C_LABELS=api python -I -X utf8 evaluation/rq3_simple_sum.py
+C_LABELS=api python -I -X utf8 evaluation/sens_no9_12.py
 ```
 
 - `H_SET=45`, the default, reproduces the earlier 45-report analysis.

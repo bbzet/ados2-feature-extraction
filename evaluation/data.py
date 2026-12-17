@@ -20,8 +20,10 @@ H_SET = os.environ.get("H_SET", "45")
 assert H_SET in ("45", "75")
 HELD = "part4" if H_SET == "45" else "held-out"
 HELD_PREFIXES = ("part4",) if H_SET == "45" else ("part4", "part5")
-_sub = ("v33" if C_LABELS == "v33" else ("v30" if H_SET == "75" else "")) + ("_h75" if H_SET == "75" else "")
-OUT_DIR = ROOT / "results" / _sub
+# api — все отчёты переразмечены через Claude API (Opus 5.5, v3.3, 2026-12-15), stageA/claude/api_v33/<C_RUN>/.
+C_RUN = os.environ.get("C_RUN", "run1")
+_sub = ("api" if C_LABELS == "api" else "v33" if C_LABELS == "v33" else ("v30" if H_SET == "75" else "")) + ("_h75" if H_SET == "75" else "")
+OUT_DIR = Path(os.environ["OUT_DIR"]) if os.environ.get("OUT_DIR") else ROOT / "results" / _sub  # override for ablations
 
 
 def subset_of(part):
@@ -100,6 +102,18 @@ def load_method(name):
         assert set(df.loc[val, "report_id"]) == set(v.index), "набор валидационных отчётов не совпадает с v3.3"
         for k in FEAT_KEYS:
             df.loc[val, k] = df.loc[val, "report_id"].map(v[k]).values
+    if name == "C" and C_LABELS == "api":
+        import json
+        lab = {}
+        for line in (STAGE / "claude" / "api_v33" / C_RUN / "labels.jsonl").read_text(encoding="utf-8").splitlines():
+            r = json.loads(line)
+            if "labels" in r:
+                lab[str(r["report_id"]).strip()] = r["labels"]
+        if C_RUN == "run1":
+            assert set(df["report_id"]) == set(lab), "набор отчётов не совпадает с переразметкой API"
+        df = df[df["report_id"].isin(lab)].copy()
+        for i, k in enumerate(FEAT_KEYS, 1):
+            df[k] = df["report_id"].map(lambda x: lab[x][str(i)]).values
     return _wide_to_long(df, name)
 
 

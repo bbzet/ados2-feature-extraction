@@ -49,7 +49,7 @@ def main():
         ax.spines[s].set_visible(False)
     ax.legend(fontsize=7, frameon=False, loc="lower right")
     fig.tight_layout()
-    out = D.ROOT / "paper" / "medprai" / ("v33" if D.C_LABELS == "v33" else "")
+    out = D.ROOT / "paper" / "medprai" / (D.C_LABELS if D.C_LABELS in ("v33", "api") else "")
     out.mkdir(parents=True, exist_ok=True)
     fig.savefig(out / "fig_shap.pdf")
     fig.savefig(out / "fig_shap.png", dpi=200)

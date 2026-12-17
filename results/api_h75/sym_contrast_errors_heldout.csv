@@ -1,0 +1,16 @@
+﻿feature,cells,disagree,C_U_A_level,C_level_A_U,missed,false,higher,lower
+eye_contact,45,5,0,0,0,5,0,0
+response_to_name,45,2,0,0,0,0,0,2
+pointing,45,5,0,0,1,2,1,1
+showing,45,1,0,1,0,0,0,0
+ja_initiation,45,11,0,0,0,3,8,0
+ja_response,45,1,1,0,0,0,0,0
+pretend_play,45,8,0,0,0,5,2,1
+movements_mannerisms,45,2,0,0,0,0,0,2
+interests,45,8,0,0,1,0,2,5
+sensory,45,3,0,0,1,1,1,0
+anxiety,45,2,0,0,1,1,0,0
+intonation,45,2,2,0,0,0,0,0
+gestures,45,0,0,0,0,0,0,0
+shared_enjoyment,45,6,0,0,0,1,2,3
+__all__,675,56,3,1,4,18,16,14

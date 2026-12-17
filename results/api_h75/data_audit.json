@@ -1,0 +1,22 @@
+{
+  "H_A_cells_blank_excluded": 12,
+  "H_A_reports": 75,
+  "H_A_sets": {
+    "validation": 75
+  },
+  "H_B_cells_blank_excluded": 12,
+  "H_B_reports": 75,
+  "H_B_sets": {
+    "validation": 75
+  },
+  "P_conversion": {
+    "out_of_scale_to_U": 1,
+    "missing_item": 0
+  },
+  "P_reports": 30,
+  "P_flagged_reports": 8,
+  "P_sets": {
+    "protocols": 30
+  },
+  "H_P_overlap_reports": 0
+}

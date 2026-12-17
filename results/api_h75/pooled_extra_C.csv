@@ -1,0 +1,7 @@
+﻿tag,runs,resampling,statistic,point_run1,lo,hi,share_below_0,ceiling_features
+C,"run1,run2",reports,pooled_contrast_14,-0.0252952302171817,-0.05870939305676715,0.0015834426890496492,0.9675,movements_mannerisms;anxiety;intonation;gestures
+C,"run1,run2",reports,pooled_contrast_10_noceiling,-0.02226095924728838,-0.06463351331513392,0.012444902943575175,0.8885,movements_mannerisms;anxiety;intonation;gestures
+C,"run1,run2",reports,median_kw_CA,0.9189835909499053,0.8846443650524661,0.9661003086221766,0.0,movements_mannerisms;anxiety;intonation;gestures
+C,"run1,run2",reports+runs,pooled_contrast_14,-0.0252952302171817,-0.056530970435639025,0.0032068705979213844,0.9545,movements_mannerisms;anxiety;intonation;gestures
+C,"run1,run2",reports+runs,pooled_contrast_10_noceiling,-0.02226095924728838,-0.06300293221139919,0.015103261236638516,0.8705,movements_mannerisms;anxiety;intonation;gestures
+C,"run1,run2",reports+runs,median_kw_CA,0.9189835909499053,0.8925272232597705,0.9690306628580468,0.0,movements_mannerisms;anxiety;intonation;gestures
