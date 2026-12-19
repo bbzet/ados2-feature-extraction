@@ -26,7 +26,7 @@ Contents of `results/`:
   - Additional check on the remaining 24 validation reports, labelled by both experts after all analyses were fixed: `val24_check.csv`.
 - **Earlier analyses (agent-session labels):** `results/v33_h75/` (labels from guideline 3.3) and `results/h75/` (guideline-version comparisons, DiD, post hoc analysis).
   - Expert reference: 75 reports.
-  - Held-out reports: 45 (batches 4–5), annotated independently by two experts with a frozen codebook.
+  - Held-out reports: 45 (batches 4–5), annotated independently by two experts without a guideline or codebook; the LLM guideline was already frozen.
 - **Earlier analysis:** `results/v33/` and the files directly in `results/`, which use the 45-report reference.
 - **Guideline 3.0 labels:** `results/v30_h75/`.
 - **Leakage check:** `results/leakage_check.csv` — number of reports whose five report sections (the text given to the methods) contain ADOS-2 score, algorithm, classification or diagnosis terms, for the validation (99), development (403) and protocol (30) sets; counts of 1–9 are shown as `<10`.
