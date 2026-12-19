@@ -39,8 +39,8 @@ Contents of `results/`:
 ## Data availability
 
 The assessment reports, expert labels, method labels and ADOS-2 scores concern minors and are not public. Access
-may be possible on request to the data-providing center, subject to the center's approval. The expert annotation
-codebook is available from the authors on request. The rules of Method R are in `rules/method_R_rules.md`; the residual-identifier screen is `evaluation/pii_check.py` (counts only, `results/pii_check.csv`).
+may be possible on request to the data-providing center, subject to the center's approval. The experts worked
+without a written codebook. The rules of Method R are in `rules/method_R_rules.md`; the residual-identifier screen is `evaluation/pii_check.py` (counts only, `results/pii_check.csv`).
 
 The scripts expect the data in `stageA/` and in the CSS file named in `evaluation/cohort.py`. See
 `evaluation/data.py` for the expected file layout.
