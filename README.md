@@ -13,6 +13,7 @@ Version 1.0: [https://doi.org/10.5281/zenodo.25044588](https://doi.org/10.5281/z
 
 | Folder | What it holds |
 |---|---|
+| `supplement.pdf` | Supplementary material of the paper (Sections S1–S18). |
 | `evaluation/` | All analysis scripts (Python 3.11). Every number in the paper is produced by these scripts. |
 | `instructions/` | The LLM labelling instruction: final version 3.3 (`instruction_v33.md`) and the post hoc variant 3.4 (`instruction_v34.md`), in which section 4.5 is replaced by the version-3.0 definition. Both are in Russian. Their examples are made-up phrasings, not quotes from reports. |
 | `results/` | Aggregate outputs only (see below). |
